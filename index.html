@@ -40,6 +40,9 @@ main{display:block;height:calc(200vh + 2900px);height:calc(200svh + 2900px)}
 .stage::after{content:"";position:absolute;inset:0;z-index:5;background:rgba(74,47,58,.004);will-change:transform;pointer-events:none}
 .ui{position:absolute;inset:0}
 .hero .ui{opacity:0}
+.bouquet-hit{position:absolute;left:50%;top:21.5%;transform:translate(-50%,-50%);width:min(900px,94vw);height:clamp(86px,16vh,190px);z-index:4;background:transparent;border:0;color:transparent;overflow:hidden;cursor:pointer;touch-action:manipulation}
+.bouquet-hit span{display:block;width:100%;height:100%;font-size:0;color:transparent}
+.bouquet-hit:focus-visible{outline:2px solid rgba(174,69,103,.55);outline-offset:-8px;border-radius:22px}
 .nav{position:absolute;left:calc(var(--u)*48);right:calc(var(--u)*46);top:calc(var(--u)*41);height:0;display:flex;align-items:center;justify-content:space-between;z-index:2}
 .logo{font-family:Newsreader,serif;font-weight:500;font-size:max(22px,calc(var(--u)*35));letter-spacing:-.02em;line-height:1;padding:6px 0}
 .links{display:flex;align-items:center;gap:max(18px,calc(var(--u)*56));font-size:max(13px,calc(var(--u)*17.4));letter-spacing:-.005em;font-weight:450;white-space:nowrap}
@@ -68,7 +71,14 @@ main{display:block;height:calc(200vh + 2900px);height:calc(200svh + 2900px)}
 .hint{font-size:max(11px,calc(var(--u)*14.5));letter-spacing:.2em;padding:8px 0;white-space:nowrap}
 .big{position:absolute;left:calc(var(--u)*72);top:calc(var(--u)*113);font-family:Newsreader,serif;font-weight:400;font-size:calc(var(--u)*102);line-height:.905;letter-spacing:-.025em;white-space:nowrap;opacity:0;will-change:transform,opacity}
 .big i{display:block;color:var(--rose);letter-spacing:-.02em}
-.mark{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);font-family:Newsreader,serif;font-weight:500;font-size:max(30px,calc(var(--u)*46));letter-spacing:-.02em;color:var(--plum);pointer-events:none}
+.final-greeting{position:absolute;z-index:3;left:50%;top:25%;width:min(92vw,1000px);transform:translate(-50%,18px);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform;color:#7b344d;text-shadow:0 3px 24px rgba(255,255,255,.82),0 1px 2px rgba(255,255,255,.9)}
+.final-greeting-main{font-family:"Cormorant Garamond",Newsreader,Georgia,serif;font-weight:500;font-size:clamp(36px,6.2vw,82px);line-height:.98;letter-spacing:-.035em}
+.final-greeting-baby{display:block;margin-top:5px;font-family:Parisienne,"Cormorant Garamond",cursive;font-size:clamp(48px,8vw,104px);line-height:1;color:#b33f61;text-shadow:0 5px 24px rgba(255,255,255,.9),0 2px 18px rgba(179,63,97,.2)}
+.tall .final-greeting{top:22%;width:94vw}
+.tall .final-greeting-main{font-size:clamp(34px,8vw,58px)}
+.tall .final-greeting-baby{font-size:clamp(52px,12vw,82px)}
+@media(max-height:560px) and (orientation:landscape){.final-greeting{top:17%}.final-greeting-main{font-size:clamp(30px,5vw,54px)}.final-greeting-baby{font-size:clamp(38px,6vw,65px)}}
+.mark{position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);font-family:Parisienne,"Cormorant Garamond",cursive;font-weight:400;font-size:clamp(30px,6vw,58px);letter-spacing:.015em;color:#a43e60;max-width:96vw;text-shadow:0 2px 18px rgba(255,239,244,.9),0 1px 2px rgba(255,255,255,.8);pointer-events:none;white-space:nowrap}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tall .nav{left:20px;right:20px;top:calc(var(--u)*34)}
 .tall .copy{left:20px;bottom:calc(var(--u)*74)}
@@ -176,6 +186,7 @@ body.note-open{overflow:hidden!important}
 <canvas aria-hidden="true"></canvas>
 <section class="hero" id="bouquets" aria-roledescription="carousel" aria-label="A Valentine story for Harsha and Kowshika">
   <div class="ui">
+    <button class="bouquet-hit" id="bouquetBloom" type="button" aria-label="Hover or tap to make the bouquet bloom"><span>Bouquet</span></button>
     <header class="nav">
       <a class="logo" href="#bouquets">H ♥ K</a>
       <nav class="links"><a href="#bouquets">Our story</a><a href="#bouquets">Little things</a><a href="#gather" data-gather>Our forever</a><a class="bag" href="#gather" data-gather aria-label="Go to the love note"><svg viewBox="0 0 28 34"><path d="M14 29S2 21 2 12.5C2 5 11 3 14 10c3-7 12-5 12 2.5C26 21 14 29 14 29Z"/></svg></a></nav>
@@ -203,6 +214,10 @@ body.note-open{overflow:hidden!important}
       </header>
       <h2 class="big" id="big1">ONE HEART.<i>Two names.</i></h2>
       <h2 class="big" id="big2">HARSHA &<i>Kowshika.</i></h2>
+      <div class="final-greeting" id="finalGreeting" aria-live="polite">
+        <span class="final-greeting-main">Happy Valentine’s Day</span>
+        <span class="final-greeting-baby">baby ♥</span>
+      </div>
       <div class="romance-actions" id="romanceActions">
         <button type="button" id="openNote">A little love letter, for you ♡</button>
         <button type="button" id="valentineYes">A thousand times, yes ♥</button>
@@ -244,12 +259,12 @@ const SRC = {rose:
 const CREAM = '#fff3e6', INK = '#4a2f3a', PAPER = '#f3e6cf';
 // tie = where the bow sits in the image
 const SLIDES = [
-  {id:'rose',bg:'#9f354f',dark:1,yarn:'#c02a4e',cells:[0,1,2,3],tie:[.492,.69],word:'Roses',label:'FOR THE ONE I CHOOSE',head:['KOWSHIKA,','YOU ARE','my rose.'],line:'Every little thing feels softer with you.',made:'A hundred reasons to smile — and you.'},
-  {id:'tulip',bg:'#f5cbd2',yarn:'#ec8fa4',cells:[4,5,4,2],tie:[.508,.685],word:'Tulips',label:'A LITTLE BIT OF MAGIC',head:['YOU MAKE','ORDINARY','days bloom.'],line:'You turn the simplest moments into memories.',made:'My favourite hello, every single day.'},
-  {id:'daisy',bg:'#f3e2d9',yarn:'#aebb90',cells:[6,7,6,7],tie:[.484,.69],word:'Daisies',label:'THE LITTLE THINGS',head:['YOUR','SMILE IS','my sunshine.'],line:'The kind of happiness I want to keep close.',made:'Small moments. Big feelings. Us.'},
-  {id:'lavender',bg:'#76617f',dark:1,rays:1,yarn:'#c4aef0',cells:[8,9,8,9],tie:[.497,.705],word:'Always',label:'MY SAFE PLACE',head:['WITH YOU,','I FEEL','at home.'],line:'In the noise, you are my calm.',made:'A quiet kind of forever.'},
-  {id:'sunflower',bg:'#edc98f',yarn:'#e3a433',cells:[10,10,10,10],tie:[.507,.695],word:'Sunshine',label:'YOU AND ME',head:['MORE','LAUGHTER,','more us.'],line:'Here is to all the joy still waiting for us.',made:'One favourite person. Endless adventures.'},
-  {id:'bluebell',bg:'#c5cfea',yarn:'#6a92e0',cells:[11,11,11,11],tie:[.43,.69],word:'Forever',label:'FROM HARSHA, WITH LOVE',head:['MY','FAVOURITE','forever.'],line:'Happy Valentine’s Day, Kowshika. ♥',made:'To Kowshika — love, Harsha.'}
+  {id:'rose',bg:'#9f354f',dark:1,yarn:'#c02a4e',cells:[0,1,2,3],tie:[.492,.69],word:'Bouquet',label:'FOR THE ONE I CHOOSE',head:['KOWSHIKA,','YOU ARE','my rose.'],line:'Every little thing feels softer with you.',made:'A hundred reasons to smile — and you.'},
+  {id:'tulip',bg:'#f5cbd2',yarn:'#ec8fa4',cells:[4,5,4,2],tie:[.508,.685],word:'Bouquet',label:'A LITTLE BIT OF MAGIC',head:['YOU MAKE','ORDINARY','days bloom.'],line:'You turn the simplest moments into memories.',made:'My favourite hello, every single day.'},
+  {id:'daisy',bg:'#f3e2d9',yarn:'#aebb90',cells:[6,7,6,7],tie:[.484,.69],word:'Bouquet',label:'THE LITTLE THINGS',head:['YOUR','SMILE IS','my sunshine.'],line:'The kind of happiness I want to keep close.',made:'Small moments. Big feelings. Us.'},
+  {id:'lavender',bg:'#76617f',dark:1,rays:1,yarn:'#c4aef0',cells:[8,9,8,9],tie:[.497,.705],word:'Bouquet',label:'MY SAFE PLACE',head:['WITH YOU,','I FEEL','at home.'],line:'In the noise, you are my calm.',made:'A quiet kind of forever.'},
+  {id:'sunflower',bg:'#edc98f',yarn:'#e3a433',cells:[10,10,10,10],tie:[.507,.695],word:'Bouquet',label:'YOU AND ME',head:['MORE','LAUGHTER,','more us.'],line:'Here is to all the joy still waiting for us.',made:'One favourite person. Endless adventures.'},
+  {id:'bluebell',bg:'#c5cfea',yarn:'#6a92e0',cells:[11,11,11,11],tie:[.43,.69],word:'Bouquet',label:'FROM HARSHA, WITH LOVE',head:['MY','FAVOURITE','forever.'],line:'Happy Valentine’s Day, Kowshika. ♥',made:'To Kowshika — love, Harsha.'}
 ];
 const REST = [[.111,.222,58],[.247,.548,62],[.826,.522,64],[.702,.845,60],[.915,.735,44]];
 
@@ -398,6 +413,7 @@ function layout(){
   const d = Math.min(devicePixelRatio||1,1.5)*L.q;
   stage.size(w,h,d);
   L.pin = 2900; L.top = h; L.d = d;
+  placeBouquetHit();
 }
 // bouquet position for a slide
 function geom(s){
@@ -448,16 +464,20 @@ function ribbonPts(st,g,o,t){ // o: from,to (radians), ry, climb, R, cx, cy
 const T=1.7, HOLD=1, INTRO=2.7; // one switch, the pause before the next one, the intro (seconds)
 const state={cur:0,tr:null,queue:0,intro:reduced?null:0,hold:0,drag:false};
 let stage;
+let bouquetHovered=false,bouquetTapUntil=0,bouquetBloom=0;
 
 function drawBouquet(st,i,g,t,o={}){ const sway=Math.sin(t*.7+i)*.009*(o.sway??1); const px=g.ih*.42; // turns around the bow
   st.sprite(SLIDES[i].id,g.x+(o.dx||0)+Math.sin(sway)*px*.35,g.y+(o.dy||0),g.iw*(o.sc||1),g.ih*(o.sc||1),{rot:sway,alpha:o.alpha??1,blur:o.blur||0,spread:o.spread||0}); }
 function word(st,i,g,alpha,dx){ const c=wordCanvas[SLIDES[i].id],{w,h,u,tall}=L; const ww=tall?w*.94:Math.min(c.wide,900)*u,wh=ww*c.height/c.width; const cy=tall?g.y-g.ih*.37:h*.215;
-  st.sprite('w_'+SLIDES[i].id,(tall?w*.5:w*.492)+dx,cy,ww*c.width/c.inner,wh*c.width/c.inner,{alpha,raw:1,tint:hex(SLIDES[i].dark?CREAM:INK)}); }
+  st.sprite('w_'+SLIDES[i].id,(tall?w*.5:w*.492)+dx,cy,ww*c.width/c.inner,wh*c.width/c.inner,{alpha,raw:1,tint:hex(SLIDES[i].dark?'#fff0f4':'#a64b69')}); }
 
 function renderHero(t){
   const st=stage,{w,h,u}=L; st.begin();
   if(state.intro!==null&&state.intro<1.5){ renderIntro(st,state.intro,t); return; }
   const tr=state.tr, i=tr?tr.to:state.cur, S=SLIDES[i], g=geom(S), bg=hex(S.bg), back=[],front=[];
+  const bloomTarget=(bouquetHovered || t<bouquetTapUntil)?1:0;
+  bouquetBloom += (bloomTarget-bouquetBloom)*.14;
+  const bloomScale=1+.105*bouquetBloom+.012*Math.sin(t*7)*bouquetBloom;
   const s=tr?tr.s:99, dir=tr?tr.dir:1, intro=state.intro;
   // stage colour: tints, then opens as a circle, then warms to its final tone
   const cool=S.dark?mix3(bg,[.2,.16,.42],.22):mix3(bg,[.70,.77,.96],.42), now=mix3(cool,bg,io(seg(s,.85,1.6)));
@@ -470,8 +490,8 @@ function renderHero(t){
   const ia=tr?io(seg(s,.44,.74)):intro!==null?io(seg(intro,1.7,2.0)):1, id=tr?dir*w*.2*(1-outQuint(seg(s,.42,1.45))):0;
   if(old) st.shadow(go.x+od,floor(go),go.ih*.42,go.ih*.05,shade(old),deep(old)*oa);
   st.shadow(g.x+id,floor(g),g.ih*.42,g.ih*.05,shade(S),deep(S)*(tr?ia:1));
-  if(old) word(st,tr.from,go,(old.dark?.2:.1)*(1-io(seg(s,0,.32))),od*.5);
-  word(st,i,g,(S.dark?.2:.1)*(tr?io(seg(s,.5,1.0)):1),tr?dir*w*.06*(1-outCubic(seg(s,.5,1.3))):0);
+  if(old) word(st,tr.from,go,(old.dark?.27:.17)*(1-io(seg(s,0,.32))),od*.5);
+  word(st,i,g,(S.dark?.27:.17)*(tr?io(seg(s,.5,1.0)):1),tr?dir*w*.06*(1-outCubic(seg(s,.5,1.3))):0);
   if(tr){ gust(tr.from,0,s,dir,back,front); gust(i,1,s,dir,back,front);
     for(const [j,p] of ambient(tr.from,t).entries()){ const e=inQuad(seg(s,j*.025,.5+j*.025)); if(e>=1) continue; p.x-=dir*e*w*1.15; (j===1?front:back).push(p); } }
   settle(i,t,s,dir,back,front);
@@ -480,9 +500,18 @@ function renderHero(t){
   if(rib){ wrapRibbon(st,g,s,t,dir); st.ribbon(-1,col,1); }
   if(oa>0) drawBouquet(st,tr.from,go,t,{dx:od,alpha:oa,blur:.012*seg(s,.16,.54)});
   const f=intro!==null?seg(intro,1.75,2.3):1;
-  if(ia>0) drawBouquet(st,i,g,t,{dx:id,alpha:ia,blur:tr?.018*(1-io(seg(s,.44,.86))):.012*(1-f),spread:.05*(1-outCubic(f))});
+  if(ia>0) drawBouquet(st,i,g,t,{dx:id,dy:-g.ih*.012*bouquetBloom,sc:bloomScale,alpha:ia,blur:tr?.018*(1-io(seg(s,.44,.86))):.012*(1-f),spread:.05*(1-outCubic(f))});
   if(rib) st.ribbon(1,col,1);
   st.petals(front);
+  if(bouquetBloom>.025){
+    const bloomPetals=[];
+    for(let j=0;j<12;j++){
+      const a=j/12*Math.PI*2+t*.24, pulse=.5+.5*Math.sin(t*2.8+j*1.37);
+      const radius=g.ih*(.075+.17*pulse)*bouquetBloom;
+      bloomPetals.push({x:g.x+Math.cos(a)*radius,y:g.y-g.ih*.22+Math.sin(a)*radius*.58,s:(15+9*pulse)*u*bouquetBloom,a:.62*bouquetBloom,c:S.cells[j%4],rx:-.42,ry:.24,rz:a,bend:.78});
+    }
+    st.petals(bloomPetals);
+  }
   if(intro!==null) renderIntro(st,intro,t);
 }
 function wrapRibbon(st,g,s,t,dir){ // draws across, winds up round the bouquet, then runs off its own end
@@ -515,7 +544,14 @@ function renderIntro(st,q,t){
 /* ---------- hero text ---------- */
 const lines=[...document.querySelectorAll('#head .ln>span')], el={}; ['label','line','made','madeLabel','num','mark'].forEach(k => el[k]=$('#'+k));
 let shown=-1;
-function text(i){ if(shown===i) return; shown=i; const s=SLIDES[i],n='0'+(i+1); el.label.textContent=n+' - '+s.label; lines.forEach((l,k) => l.textContent=s.head[k]); el.line.textContent=s.line; el.made.textContent=s.made; el.num.textContent=n; }
+function placeBouquetHit(){
+  const hit=$('#bouquetBloom');
+  if(!hit||!L.h) return;
+  const g=geom(SLIDES[state.cur]);
+  const y=L.tall?g.y-g.ih*.37:L.h*.215;
+  hit.style.top=(y/L.h*100)+'%';
+}
+function text(i){ if(shown===i) return; shown=i; const s=SLIDES[i],n='0'+(i+1); el.label.textContent=n+' - '+s.label; lines.forEach((l,k) => l.textContent=s.head[k]); el.line.textContent=s.line; el.made.textContent=s.made; el.num.textContent=n; placeBouquetHit(); }
 function renderText(){
   const tr=state.tr,ui=$('.hero .ui'),q=state.intro; let ink=SLIDES[state.cur].dark?CREAM:INK;
   let y=[0,0,0],soft=1,det=1,full=1;
@@ -547,6 +583,12 @@ function renderFinale(q,t){
   const z=L.tall?u*.8:u, back=[],front=[];
   // floor
   st.shadow(w/2,h*.96,w*.75,h*.2,[.62,.45,.3],.1);
+  // Cinematic greeting is composited into the WebGL scene before the bouquets,
+  // so the flowers naturally pass in front of the lettering.
+  const greeting=$('#finalGreeting'),greetK=io(seg(q,.89,.985));
+  const greetingKey=L.tall?'finalGreetingTall':'finalGreetingWide';
+  const greetingWidth=w*.96, greetingHeight=greetingWidth*(L.tall?560/1200:420/1800);
+  st.sprite(greetingKey,w/2,h*(L.tall?.455:.46),greetingWidth,greetingHeight,{alpha:greetK*.78,raw:true});
   for(const f of FIN){ const a=seg(q,...f.at); if(a<=0) continue; const g=fpos(f); st.shadow(g.x,g.y+g.ih*.482,g.ih*.3,g.ih*.045,[.4,.24,.16],.36*io(seg(a,.2,.8))); }
   // falling petals that stay
   FREST.forEach((r,j) => { const F=FIN.find(f=>f.i===r[2]),k=io(seg(q,F.at[1]-.12,F.at[1]+.12)); if(k<=0) return; const a=t*.3+j*2,g=fpos(F); const y0=L.tall?.25+r[1]*.3:r[1]; if(L.tall&&j===5) return;
@@ -564,7 +606,9 @@ function renderFinale(q,t){
   st.petals(front);
   const b1=$('#big1'),b2=$('#big2'),i1=io(seg(q,.50,.66)),o1=io(seg(q,.78,.86)),i2=io(seg(q,.84,.97));
   b1.style.opacity=i1*(1-o1); b1.style.transform=`translateY(${(((1-i1)*30-o1*22)*u).toFixed(2)}px)`; b1.style.visibility=i1*(1-o1)>0?'visible':'hidden';
-  b2.style.opacity=i2; b2.style.transform=`translateY(${((1-i2)*30*u).toFixed(2)}px)`; b2.style.visibility=i2>0?'visible':'hidden';
+  b2.style.opacity=i2*(1-greetK); b2.style.transform=`translateY(${((1-i2)*30*u-greetK*12*u).toFixed(2)}px)`; b2.style.visibility=i2*(1-greetK)>0?'visible':'hidden';
+  // Keep the HTML title hidden; its WebGL counterpart is behind the bouquets.
+  greeting.style.opacity=0; greeting.style.visibility='hidden';
   const actions=$('#romanceActions'); const ak=io(seg(q,.94,1)); actions.style.opacity=ak; actions.style.transform=`translateY(${((1-ak)*18*u).toFixed(2)}px)`; actions.style.visibility=ak>0?'visible':'hidden';
 }
 
@@ -604,6 +648,10 @@ function burstHearts(){
 function wire(){
   $('#next').onclick=() => go(1); $('#prev').onclick=() => go(-1);
   addEventListener('keydown',e => { if(scrollY>L.h*.5) return; if(e.key==='ArrowRight') go(1); if(e.key==='ArrowLeft') go(-1); });
+  const bloomButton=$('#bouquetBloom');
+  bloomButton.addEventListener('pointerenter',()=>{bouquetHovered=true;});
+  bloomButton.addEventListener('pointerleave',()=>{bouquetHovered=false;});
+  bloomButton.addEventListener('click',()=>{bouquetTapUntil=performance.now()/1000+2.4;});
   const H=$('.hero'); let sx=null,x0=0,y0=0;
   H.addEventListener('pointerdown',e => { if(e.target.closest('a,button')) return; sx=e.pointerId; x0=e.clientX; y0=e.clientY; state.drag=true; });
   addEventListener('pointerup',e => { state.drag=false; if(e.pointerId!==sx) return; sx=null; const dx=e.clientX-x0; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(e.clientY-y0)*1.2) go(dx<0?1:-1); });
@@ -624,7 +672,42 @@ function wire(){
 
   ['wheel','touchstart'].forEach(k => addEventListener(k,() => run=null,{passive:true}));
 }
-function words(){ for(const s of SLIDES){ const c=document.createElement('canvas'),x=c.getContext('2d'),f='italic 300 420px Newsreader'; x.font=f; x.letterSpacing='-8px'; const m=x.measureText(s.word),wd=m.width; c.width=Math.ceil(wd+160); c.height=600; const y=c.getContext('2d'); y.font=f; y.letterSpacing='-8px'; y.fillStyle='#fff'; y.fillText(s.word,70,420); c.inner=wd; c.wide=wd*.92; wordCanvas[s.id]=c; } }
+function makeFinalGreetingTexture(key, portrait=false){
+  const c=document.createElement('canvas');
+  c.width=portrait?1400:2000; c.height=portrait?650:520;
+  const x=c.getContext('2d'); x.textAlign='center'; x.textBaseline='middle';
+  // A gently arched headline, letter-by-letter, like a romantic mountain curve.
+  const headline="Happy Valentine's Day";
+  const fontSize=portrait?106:150;
+  x.font=`500 ${fontSize}px "Cormorant Garamond"`;
+  const widths=[...headline].map(ch=>x.measureText(ch).width);
+  const total=widths.reduce((a,b)=>a+b,0), gap=portrait?1.2:2;
+  const full=total+gap*(headline.length-1), half=full/2;
+  let cursor=-half;
+  x.shadowColor='rgba(255,238,244,.96)'; x.shadowBlur=portrait?30:38;
+  [...headline].forEach((ch,i)=>{
+    const w=widths[i], px=cursor+w/2;
+    const nx=px/half;
+    const amp=portrait?78:105;
+    const py=(portrait?255:220)-amp*(1-nx*nx);
+    const tangent=Math.atan2(2*amp*px/(half*half),1);
+    x.save(); x.translate(c.width/2+px,py); x.rotate(tangent);
+    const grad=x.createLinearGradient(0,-fontSize/2,0,fontSize/2);
+    grad.addColorStop(0,'#9c3e60'); grad.addColorStop(.55,'#bd5878'); grad.addColorStop(1,'#7f304e');
+    x.fillStyle=grad; x.fillText(ch,0,0); x.restore();
+    cursor+=w+gap;
+  });
+  // Handwritten second line, with a soft rose-gold glow.
+  x.save(); x.textAlign='center'; x.shadowColor='rgba(190,91,125,.30)'; x.shadowBlur=24;
+  const babySize=portrait?190:228;
+  x.font=`400 ${babySize}px Parisienne`;
+  const babyGrad=x.createLinearGradient(0,portrait?350:300,0,portrait?560:490);
+  babyGrad.addColorStop(0,'#c45d80'); babyGrad.addColorStop(.55,'#a63f63'); babyGrad.addColorStop(1,'#87334f');
+  x.fillStyle=babyGrad; x.fillText('baby ♥',c.width/2,portrait?500:425);
+  x.restore();
+  images[key]=c;
+}
+function words(){ for(const s of SLIDES){ const c=document.createElement('canvas'),x=c.getContext('2d'),f='italic 400 460px \"Cormorant Garamond\"'; x.font=f; x.letterSpacing='-8px'; const m=x.measureText(s.word),wd=m.width; c.width=Math.ceil(wd+160); c.height=600; const y=c.getContext('2d'); y.font=f; y.letterSpacing='-8px'; y.fillStyle='#fff'; y.fillText(s.word,70,420); c.inner=wd; c.wide=wd*.92; wordCanvas[s.id]=c; } }
 
 async function boot(){
   history.scrollRestoration='manual'; scrollTo(0,0);
@@ -633,7 +716,8 @@ async function boot(){
   layout();
   // follows every size change from the start, also inside a frame that opens at zero size
   new ResizeObserver(() => { if($('.stage').clientHeight!==L.h||document.documentElement.clientWidth!==L.w) layout(); }).observe($('.stage'));
-  await Promise.all([...Object.entries(SRC).map(async([k,f]) => { const i=new Image(); i.crossOrigin='anonymous'; i.src=f; await i.decode(); images[k]=i; }),...['300 40px Newsreader','italic 300 40px Newsreader','500 16px "Instrument Sans"'].map(f => document.fonts.load(f))]);
+  await Promise.all([...Object.entries(SRC).map(async([k,f]) => { const i=new Image(); i.crossOrigin='anonymous'; i.src=f; await i.decode(); images[k]=i; }),...['300 40px Newsreader','italic 300 40px Newsreader','500 16px "Instrument Sans"','500 150px "Cormorant Garamond"','400 228px Parisienne','italic 400 460px \"Cormorant Garamond\"'].map(f => document.fonts.load(f))]);
+  makeFinalGreetingTexture('finalGreetingWide',false); makeFinalGreetingTexture('finalGreetingTall',true);
   words(); stage.load(); wire();
   // draw every picture once so nothing loads mid-move
   for(let i=0;i<6;i++){ state.cur=i; const k=state.intro; state.intro=null; renderHero(0); state.intro=k; } state.cur=0; renderFinale(1,0); renderFinale(-.06,0);
